@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { catalog, roles, root, source, verifyInstall } from "./lab.mjs";
+import { catalog, roles, root, source, verifyInstall, verifiedCase } from "./lab.mjs";
 
 function run(args) {
   if (args.length === 1 && args[0] === "--list") {
@@ -8,6 +8,11 @@ function run(args) {
   }
   if (args.length === 2 && args[0] === "--describe") {
     console.log(JSON.stringify(source(args[1]).record, null, 2));
+    return;
+  }
+  if (args.length === 2 && args[0] === "--guide") {
+    const { record } = source(args[1]);
+    console.log(JSON.stringify(verifiedCase(record).guide, null, 2));
     return;
   }
   const machine = args[0] === "--json";

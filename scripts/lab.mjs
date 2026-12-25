@@ -29,9 +29,63 @@ export function source(key) {
   return { record, text, ext };
 }
 
-export function verifyInstall(record) {
+const materials = [
+  "AGENTS.md",
+  "FJELL_AGENT.json",
+  "agent/api.md",
+  "agent/use.md",
+  "agent/verify.md",
+  "agent/SKILL.md",
+];
+
+export function verifyGraph(lock) {
+  const fjell = Object.keys(lock).filter((path) =>
+    path.includes("/@fjell/"),
+  ).sort();
+  assert.deepEqual(
+    fjell,
+    roles.map((key) => "node_modules/@fjell/" + key).sort(),
+    "This lab requires one installation of each pinned Fjell package",
+  );
+}
+
+export function installedGuide(record) {
+  assert.ok(roles.some((role) => record.package === "@fjell/" + role));
+  const path = "node_modules/" + record.package;
+  assert.deepEqual(Object.keys(record.agentFiles).sort(), [...materials].sort());
+  let contract;
+  for (const file of materials) {
+    const bytes = readFileSync(join(root, path, file));
+    const actual = createHash("sha256").update(bytes).digest("hex");
+    assert.equal(actual, record.agentFiles[file], "Agent file mismatch in " + file);
+    if (file === "FJELL_AGENT.json") contract = JSON.parse(bytes);
+  }
+  assert.equal(contract.format, "fjell.agent/1");
+  assert.equal("@fjell/" + contract.id, record.package);
+  assert.equal(contract.language, "typescript");
+  assert.deepEqual(contract.distribution, {
+    name: record.package,
+    channel: "npm",
+    version: record.version,
+    entry: "AGENTS.md",
+  });
+  assert.deepEqual(contract.reading, {
+    integration: "agent/use.md",
+    api: "agent/api.md",
+    test: "agent/verify.md",
+    workflow: "agent/SKILL.md",
+  });
+  assert.equal(contract.permissions.instructions, "advisory");
+  assert.equal(contract.permissions.productionData, false);
+  assert.equal(contract.permissions.externalWrites, false);
+  return contract;
+}
+
+export function verifiedCase(record) {
   const pins = { ...record.dependencies, ...record.devDependencies };
   const lock = read("package-lock.json").packages;
+  verifyGraph(lock);
+  assert.equal(pins[record.package], record.version);
   for (const [name, pin] of Object.entries(pins)) {
     const path = "node_modules/" + name;
     assert.equal(pkg.dependencies[name] ?? pkg.devDependencies[name], pin, name);
@@ -40,7 +94,15 @@ export function verifyInstall(record) {
     assert.equal(installed.name, name);
     assert.equal(installed.version, pin, name);
   }
-  return lock["node_modules/" + record.package].integrity;
+  const item = lock["node_modules/" + record.package];
+  assert.equal(item.integrity, record.integrity, record.package);
+  assert.equal(item.resolved, "https://registry.npmjs.org/" + record.package +
+    "/-/" + record.package.slice(7) + "-" + record.version + ".tgz");
+  return { integrity: item.integrity, guide: installedGuide(record) };
+}
+
+export function verifyInstall(record) {
+  return verifiedCase(record).integrity;
 }
 
 // Compare text only. A checkout supplied for review never supplies executable input.

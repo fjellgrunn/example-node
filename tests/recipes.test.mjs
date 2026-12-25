@@ -10,6 +10,8 @@ import {
   root,
   source,
   verifyInstall,
+  verifyGraph,
+  installedGuide,
 } from "../scripts/lab.mjs";
 
 const invoke = (...args) =>
@@ -42,6 +44,16 @@ for (const name of roles)
   test(name + " guide, source and clean installation agree", () => {
     const { record, text, ext } = source(name);
     assert.match(verifyInstall(record), /^sha512-/);
+    const guide = installedGuide(record);
+    assert.equal(guide.distribution.version, record.version);
+    assert.equal(guide.id, name);
+    assert.ok(guide.integration.surface.length);
+    assert.ok(guide.exercise.reject.length > 60);
+    assert.equal(Object.keys(record.agentFiles).length, 6);
+    for (const digest of Object.values(record.agentFiles))
+      assert.match(digest, /^[a-f0-9]{64}$/);
+    assert.throws(() => verifyInstall({ ...record, integrity: "wrong" }));
+    assert.throws(() => installedGuide({ ...record, version: "0.0.0" }));
     assert.match(
       record.tagSource,
       new RegExp("^https://github.com/fjellgrunn/" + name + "/tree/[a-f0-9]{40}$"),
@@ -83,9 +95,21 @@ test("Discovery returns the exact cases and explains the limit without execution
   assert.deepEqual(JSON.parse(info.stdout), catalog.cases["lib-sequelize"]);
 });
 
+test("a second nested copy of the same release fails this lab's graph check", () => {
+  const { packages } = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
+  verifyGraph(packages);
+  const key = "node_modules/@fjell/core";
+  packages["node_modules/@fjell/cache/" + key] = packages[key];
+  assert.throws(() => verifyGraph(packages), /one installation/);
+});
+
 test("No guessed or ambiguous command starts a case", () => {
   for (const args of [
     ["unknown"],
+    ["--guide"],
+    ["--guide", "not-known"],
+    ["--guide", "../cache"],
+    ["--guide", "lib", "extra"],
     ["--describe", "unknown"],
     ["lib", "core"],
     ["--json", "typess"],

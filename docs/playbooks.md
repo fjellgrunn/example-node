@@ -10,6 +10,10 @@
 4. Look at the recorded path in the test. It has one encoded slash and ends in `/0`. The reversed parent chain must fail before a second request. The test transport also refuses a file upload.
 5. Try the route through your own isolated proxy with synthetic IDs. Determine whether its decoded path can distinguish the two teams. Keep the current client if it already handles these cases and needs no shared Item operations.
 
+## Separate a guide from a result
+
+Run `node scripts/run.mjs --guide client-api` after the clean install. Read the failure in `exercise.reject`. Keep it next to your predicted result. Now compare `node scripts/run.mjs --json client-api` with that prediction. Which part of the failure did the program actually check? For instance, observing an encoded URL in the transport says nothing about a gateway decoding it twice. Record the missing gateway check as unverified.
+
 ## Rehearse a write failure
 
 - Run `node scripts/run.mjs --json lib-fs`. The second create has a different shirt. Verify the specific filesystem cause, then compare both the full key and the stored shirt. A generic rejection alone could be a permission or path error.

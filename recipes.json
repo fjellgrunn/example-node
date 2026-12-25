@@ -1,6 +1,6 @@
 {
   "format": "fjell.node-lab/1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "groups": {
     "Identity": [
       "types",
@@ -39,18 +39,27 @@
       "expected": "Player mira has registration 0 in Harbor’s 2026 season.",
       "usage": "runtime",
       "package": "@fjell/types",
-      "version": "5.0.0",
-      "tagSource": "https://github.com/fjellgrunn/types/tree/33d0bcf046746e91f8fee864c3bb07fd0815b86b",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/types/tree/25e5acc7066c5515742688c3fb4fd65aa0fa864d",
       "guide": "https://getfjell.com/types.html",
       "card": "https://getfjell.com/agents/types.json",
       "why": "Two registrations can share local ID 0 yet name different players. Key types preserve the kind and the nearest parent first.",
       "limit": "A type alone cannot check untrusted JSON or grant access.",
       "dependencies": {
-        "@fjell/types": "5.0.0"
+        "@fjell/types": "5.0.1"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-CiCVRugXl1lMTJ6n/I56qOpXm26k1JcU0sMw4uKk14+SC7HVzzCRJ6tkgMZghMCsWTiAyyr6bnoqVm+y/MJQxw==",
+      "agentFiles": {
+        "AGENTS.md": "253a7340b1b9f82aa349053140ffecc181ccd8b4aa0c3c6b1f06faeddae309e4",
+        "FJELL_AGENT.json": "1270749fa9bb20e26c3fba45a99c07eda5a96d8ddb51cb8a4059bf666314295d",
+        "agent/SKILL.md": "9da8122e57633d6199228df4c0a6c093adef320f0e49ee5abca1bc0b50939731",
+        "agent/api.md": "1e218d0dd8e1e518ab10bc073d8c1d6822229c753f162702260083654de5f175",
+        "agent/use.md": "1aca9f40b933be783f91b843ea1d59a38f40d10080c50b7b651b970f7c17af91",
+        "agent/verify.md": "9cdb5e27266c006e928932577ddf95033554c1fbb7a2136456abeefcc518acde"
       }
     },
     "core": {
@@ -64,19 +73,28 @@
       "expected": "Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.",
       "usage": "runtime",
       "package": "@fjell/core",
-      "version": "5.0.2",
-      "tagSource": "https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d",
+      "version": "5.0.3",
+      "tagSource": "https://github.com/fjellgrunn/core/tree/8f0977065c86349a5595a464b846dea3912c0a0c",
       "guide": "https://getfjell.com/core.html",
       "card": "https://getfjell.com/agents/core.json",
       "why": "Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service.",
       "limit": "A common operation name cannot make two stores share a transaction or return an equally fresh result.",
       "dependencies": {
-        "@fjell/core": "5.0.2",
-        "@fjell/types": "5.0.0"
+        "@fjell/core": "5.0.3",
+        "@fjell/types": "5.0.1"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-i0fEcpgAwpKymo0BRJm0SG11KpRC+Jj3FdxBVOVl0WodDEyqnValHpDXds8FDLv2Q6E3tSkfV9NFwL/kPrG2cA==",
+      "agentFiles": {
+        "AGENTS.md": "ffbc4a577e08e9c31d7702d896dadf79a2c7bd60a4ded75f7b916aa29d22b0d2",
+        "FJELL_AGENT.json": "a810ae69f1aaba8f59e947a95a1c7af77643defe1124870fa5a799e3634bf25e",
+        "agent/SKILL.md": "f58edb81e91831077825b43924a13e3c051ab8cd3b1e0343e1e79ce94a9ccbbf",
+        "agent/api.md": "dff7c691387feed0e8bc139a971d530fba7153dd1b8abe3178a144c1c4216313",
+        "agent/use.md": "ef950ea15813e2a0a99fc3b501e755c6ae1694d20777d8858f57f1e965fe16e8",
+        "agent/verify.md": "c38b179518e4d2d48257e13ff44a9f7a63983f5df43fe0fc5f40626447ba1403"
       }
     },
     "validation": {
@@ -90,20 +108,29 @@
       "expected": "Zero passed. A reversed parent chain failed before storage.",
       "usage": "runtime",
       "package": "@fjell/validation",
-      "version": "5.0.2",
-      "tagSource": "https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e",
+      "version": "5.0.3",
+      "tagSource": "https://github.com/fjellgrunn/validation/tree/593e066fba6d61072e1080a85400eb8049990ac3",
       "guide": "https://getfjell.com/validation.html",
       "card": "https://getfjell.com/agents/validation.json",
       "why": "Catch incomplete keys and malformed input at the point where it first enters the application.",
       "limit": "The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well.",
       "dependencies": {
-        "@fjell/validation": "5.0.2",
-        "@fjell/types": "5.0.0",
-        "@fjell/core": "5.0.2"
+        "@fjell/validation": "5.0.3",
+        "@fjell/types": "5.0.1",
+        "@fjell/core": "5.0.3"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-1r72RKYI2wB3lnQ1nuhqFWdi9rtk2P5Rp9XrX4lqMKosMO9UtumJQqvKV8GfqNeTGDhhioow3Kz5VpmLPUeCuA==",
+      "agentFiles": {
+        "AGENTS.md": "fc9ccae75a19dbb0f3298c0f8d515add1d97a60cc8d8a981c61b40cdf06d5085",
+        "FJELL_AGENT.json": "4f51248f925431ff6d07846877a580589e0e922cdb4201ac6964b28e6c2afabe",
+        "agent/SKILL.md": "949df41557dd8440c5d22c9e73250e7b12d8a270e89b53f06bc75ad1ae82ed9e",
+        "agent/api.md": "42c00bcca723cb6c5206e43382e9f4034662503c42f37fd6ec976e379c260673",
+        "agent/use.md": "6f261c396387c9d4090133b5803b1a2929bbe827098f34ae5ab63bccf50cd379",
+        "agent/verify.md": "ca3c61e12aef6dddc972f5fd9eb7f968086a1f4e7297fdf52faab61128ff1005"
       }
     },
     "registry": {
@@ -117,18 +144,27 @@
       "expected": "A second registration failed. The original registry still serves this hub.",
       "usage": "runtime",
       "package": "@fjell/registry",
-      "version": "5.0.2",
-      "tagSource": "https://github.com/fjellgrunn/registry/tree/fac09df7c3d6397c2e3c8b497de1e243bb613523",
+      "version": "5.0.3",
+      "tagSource": "https://github.com/fjellgrunn/registry/tree/06e57fb8e8009e82ab29d927acd7faf8337d2751",
       "guide": "https://getfjell.com/registry.html",
       "card": "https://getfjell.com/agents/registry.json",
       "why": "Resolve the right reader for a kind and parent path while traversing separately stored data.",
       "limit": "Register readers within one trusted scope. A matching kind cannot grant access to a different club.",
       "dependencies": {
-        "@fjell/registry": "5.0.2"
+        "@fjell/registry": "5.0.3"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-rrxR5bxLRwdm83XaP1NpGzlNnG6f0lM1JGGKAGsYVZu2tv9wLWcuLqpJ+1ZcGH3IReYETy5UAkxDHYRKkOiCpw==",
+      "agentFiles": {
+        "AGENTS.md": "02dadb671cf33770c106dcb8484022f3d4007870e4ff88f109802398a111d21a",
+        "FJELL_AGENT.json": "87afbc6124402d5b2513b25eea4df648087dbdc75cb1202d8fd9639305a41829",
+        "agent/SKILL.md": "1306dd92b286421fe714d6d77570935f7b6883cda1f9d81851629590adae998c",
+        "agent/api.md": "84d22e08426e4008337d226ca2021a157aaf5f3737af1b2bc6d7117d563e19eb",
+        "agent/use.md": "25443bc6f674de8a54ef2c67b02816a51667decd1c0840e8647eba6b36a0fb4f",
+        "agent/verify.md": "28b0c01f0d85531e682434d3daa94a8c4b9ca35d8a15231aabed35bb4298b226"
       }
     },
     "lib": {
@@ -142,18 +178,27 @@
       "expected": "Two overlapping requests tracked player 0 independently.",
       "usage": "runtime",
       "package": "@fjell/lib",
-      "version": "5.0.3",
-      "tagSource": "https://github.com/fjellgrunn/lib/tree/cb6a7859b0146862c32c0b1639798c24035e8fd5",
+      "version": "5.0.4",
+      "tagSource": "https://github.com/fjellgrunn/lib/tree/cf468d794f49b43937f4757510bfb66f3920a7d0",
       "guide": "https://getfjell.com/lib.html",
       "card": "https://getfjell.com/agents/lib.json",
       "why": "Put application rules at the operation boundary so the same record has consistent behavior in two callers.",
       "limit": "Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.",
       "dependencies": {
-        "@fjell/lib": "5.0.3"
+        "@fjell/lib": "5.0.4"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-UYNWpRRS9mGbOOd6hmB3IznqXZ7y5glAhVcl3vORJ+duMV1vFa9vQOSMdR1viKAzdTddPN5yu+TDZVH1IF6Q2w==",
+      "agentFiles": {
+        "AGENTS.md": "109379972007ad6793dea873731358281e18b00a4f1bed7e3338bc48ddcf61dc",
+        "FJELL_AGENT.json": "818455d34314cbf04ff1907ecc71587e4935e3e7c21c9aad2f120aa8e5943d4d",
+        "agent/SKILL.md": "c9b2638347792e505d2f4a846dab435e9a8f5c479156833ebaec48ba3fc7b1e5",
+        "agent/api.md": "a28186bb4b4548cfa264557ecdd2e43ab39982d8c5dfdbe0b11fc98de602decf",
+        "agent/use.md": "8d1da04b8d54b162e715d5ed40342dd81e817b2081fdcc2d8330a07beb640a0f",
+        "agent/verify.md": "f4a109dae9bdae0e6a93bf75c27743f2b2b2a3ef74ec221170bf71401f42bdf1"
       }
     },
     "cache": {
@@ -167,19 +212,28 @@
       "expected": "The roster cache missed, hit and missed again after invalidation.",
       "usage": "runtime",
       "package": "@fjell/cache",
-      "version": "5.1.0",
-      "tagSource": "https://github.com/fjellgrunn/cache/tree/1e9b2652290a25e017183e8edb5958e5bdf6c78b",
+      "version": "5.1.1",
+      "tagSource": "https://github.com/fjellgrunn/cache/tree/4afc16193d3ec8906b8c45f602e68dfb9a02f219",
       "guide": "https://getfjell.com/cache.html",
       "card": "https://getfjell.com/agents/cache.json",
       "why": "Avoid repeating an authorized read while its scope, projection and freshness window remain valid.",
       "limit": "Separate principals, invalidate on writes and rotate instances when permissions change. Retain an authoritative store.",
       "dependencies": {
-        "@fjell/cache": "5.1.0",
-        "@fjell/types": "5.0.0"
+        "@fjell/cache": "5.1.1",
+        "@fjell/types": "5.0.1"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-0tcYSnT2pvcpA45uWEQDSiF7wapM7uin+nWMvcF+nf7BqG0TD6VdD30H+Ej5XlpWOWmXptZZibKoRyxjO4oRWQ==",
+      "agentFiles": {
+        "AGENTS.md": "765c69060f109abebc40bcf6e9e12e476b55ac223f0cfb34519fb279bf25e063",
+        "FJELL_AGENT.json": "3d2a0459c608fa90cbf2a94a56e5bc72d4cfef6db6778a066ac6e833b141dbcc",
+        "agent/SKILL.md": "288f3c8b62b6b0140dacac07d92f4b698d39ede5cbe764c01a1a442c27673207",
+        "agent/api.md": "9108b539887520248a1671be3bfe391244aae707f9cf9effb33ff3be86631a57",
+        "agent/use.md": "64fffde33c8ffd8d4b4a8040f8a04f53f38a40fcf2270304b0df5c53fc7c40b3",
+        "agent/verify.md": "6f3848f4995698aac8ef303b08b39456a34d71c3f8c106e048cb36a7b70224ba"
       }
     },
     "lib-fs": {
@@ -193,19 +247,28 @@
       "expected": "The second create failed. Registration 0 still wears shirt 7.",
       "usage": "runtime",
       "package": "@fjell/lib-fs",
-      "version": "5.0.1",
-      "tagSource": "https://github.com/fjellgrunn/lib-fs/tree/0a0c2c0aad95726b12854fa537a1c7c0599caab7",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/lib-fs/tree/8eaae55205ac92460edda5eefa781237f39f5477",
       "guide": "https://getfjell.com/lib-fs.html",
       "card": "https://getfjell.com/agents/lib-fs.json",
       "why": "Store small, inspectable Item files in an application-owned directory with create-only handling.",
       "limit": "Test locking and rename semantics on the target filesystem. TypeScript and native layouts differ. Import old trees explicitly.",
       "dependencies": {
-        "@fjell/lib-fs": "5.0.1",
-        "@fjell/types": "5.0.0"
+        "@fjell/lib-fs": "5.0.2",
+        "@fjell/types": "5.0.1"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-GE0cbRuqJB9CiGv7zwUh7dkhXaDUBpEGxUQL7rexrQub0QHt8J+lMSF4sHpufY1uqfkCrVpRonEBEeA7bV2TeA==",
+      "agentFiles": {
+        "AGENTS.md": "4120c21fcbdedd449eef537df4d1e3f810052bb5879352b52078a8bb467aa720",
+        "FJELL_AGENT.json": "2e186ee934b8630fcb9f0634f53489b510a349190e43f238a108f9cc84f7d68d",
+        "agent/SKILL.md": "040956eee6fb6316dbc66fa3cadebf4f5ac818618314c840a74c155ba0fe62a1",
+        "agent/api.md": "d012686837417f14283b1eba8bf11177a4a94663d461bafda9a0bcd5ea5ee858",
+        "agent/use.md": "741a31c5c0d3253d60c849c1b18725714126b488934908cd22e4af0415c020f7",
+        "agent/verify.md": "964702fe848998deac9ceb6facb2ad5d8d8adf28955f6b819f3ccf0006520aea"
       }
     },
     "lib-firestore": {
@@ -219,19 +282,28 @@
       "expected": "The stored reference keeps player 0. The view keeps Mira’s name.",
       "usage": "runtime",
       "package": "@fjell/lib-firestore",
-      "version": "5.0.0",
-      "tagSource": "https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/lib-firestore/tree/d5682915dbd83c51d81e24a223d95b38d6dca44d",
       "guide": "https://getfjell.com/lib-firestore.html",
       "card": "https://getfjell.com/agents/lib-firestore.json",
       "why": "Address a nested document by its full route and create a record without silently replacing the old one.",
       "limit": "Choose one identifier type per path segment. Validate indexes and permissions in your application. Deleting a parent can leave subcollections.",
       "dependencies": {
-        "@fjell/lib-firestore": "5.0.0",
+        "@fjell/lib-firestore": "5.0.1",
         "@google-cloud/firestore": "9.4.1"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-t8nrnHDOohrM8cSF06hmZGnnmfwyA+Ea2GyfiV3Mz5kIfEO7qTTzJE8JeqYuG+Pa03SjzG8iQZj5lsi0AsVZYQ==",
+      "agentFiles": {
+        "AGENTS.md": "8d2bd2be169eafd90fe21c190c2d1744901b7ee0c34e5a183a8bc8be6784db88",
+        "FJELL_AGENT.json": "5f5c8cc1e702919f56ddb0043b52bc9d8cbc98d4d22e7705c70c370e56a1d886",
+        "agent/SKILL.md": "c22ad71b1cd9ea87ae89e0b4eee089f4db300d8156fd85bf387af8eb9c4f0697",
+        "agent/api.md": "f689d1f6d5d29e015267859363c3a4b9caca37352d8d67e8e65f7ba0d8e69659",
+        "agent/use.md": "d8a10e70e35c8ff706c8463ae86480658c25900ce6d5a7c83380494ef832067a",
+        "agent/verify.md": "ad79ec647b27004d193d590b98646035c71ad0f578702401a92b3d7c562a5a56"
       }
     },
     "lib-gcs": {
@@ -245,20 +317,29 @@
       "expected": "cup/season/2026/team/harbor/registration/0.json",
       "usage": "runtime",
       "package": "@fjell/lib-gcs",
-      "version": "5.0.1",
-      "tagSource": "https://github.com/fjellgrunn/lib-gcs/tree/944dec82cc850611e876c815b45b6436fc70b356",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/lib-gcs/tree/abe2a6e45702563bae306a15001a239bb91e9d29",
       "guide": "https://getfjell.com/lib-gcs.html",
       "card": "https://getfjell.com/agents/lib-gcs.json",
       "why": "Keep one object per full route and protect an existing object against a duplicate create.",
       "limit": "A bucket policy owns access. Older naming layouts may require a deliberate import. A hierarchy in a name does not create relational constraints.",
       "dependencies": {
-        "@fjell/lib-gcs": "5.0.1",
-        "@fjell/types": "5.0.0",
+        "@fjell/lib-gcs": "5.0.2",
+        "@fjell/types": "5.0.1",
         "@google-cloud/storage": "9.1.0"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-98AiFz/Vmzsirt0/vJttq/6hQd5DXisty3qdB4z5A3dzbFLqbej7OdGYMK0ELPIs8MNceoTXrYAD2EsinxXKzQ==",
+      "agentFiles": {
+        "AGENTS.md": "283f93f79e6c8d1a3f2c52ab984563dce7e3a0d01a885145f7908162f0ffb4bd",
+        "FJELL_AGENT.json": "fe093e70abdd77e69598a98f8ff2b5522d1c262c3b0a8cacc9006b9230433116",
+        "agent/SKILL.md": "10495901c4a0e74a50f571266e08e2ad00e1a5209eaa89b4f52347fa0b8046d8",
+        "agent/api.md": "35d0ca8c5bdd36a7166720601634bbf60b917bc449345ed6ca9834c1ddb79e9b",
+        "agent/use.md": "e989f944b25df6e81eb148084aee23f47fd61d4d8615af0fbc39a3192494f9ce",
+        "agent/verify.md": "5cb966e838f9da99bc9e4ecb387c4dd55fc46d98c8907fcfc58634040c9c2a80"
       }
     },
     "lib-sequelize": {
@@ -272,14 +353,14 @@
       "expected": "The direct save was blocked. PGlite restored shirt 7 on rollback.",
       "usage": "runtime",
       "package": "@fjell/lib-sequelize",
-      "version": "5.2.0",
-      "tagSource": "https://github.com/fjellgrunn/lib-sequelize/tree/9bde258dbc81aaef18c6a15874601fbca62bc97c",
+      "version": "5.2.1",
+      "tagSource": "https://github.com/fjellgrunn/lib-sequelize/tree/05af5c92d11faa4372b19375b5606770f8921737",
       "guide": "https://getfjell.com/lib-sequelize.html",
       "card": "https://getfjell.com/agents/lib-sequelize.json",
       "why": "Use PostgreSQL or SQLite when relationships, indexes and an explicit transaction boundary drive the design.",
       "limit": "TypeScript maps Sequelize models. Native previews store JSON Items in a dedicated SQL schema. Existing normalized tables require an explicit mapping. Supply your dialect driver.",
       "dependencies": {
-        "@fjell/lib-sequelize": "5.2.0",
+        "@fjell/lib-sequelize": "5.2.1",
         "sequelize": "6.37.8",
         "pg": "8.23.1",
         "@electric-sql/pglite": "0.6.4",
@@ -289,6 +370,15 @@
         "typescript": "5.9.3",
         "@types/node": "22.20.8",
         "@types/emscripten": "1.41.6"
+      },
+      "integrity": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA==",
+      "agentFiles": {
+        "AGENTS.md": "115c4fbb8bd5e683936dfa5fef419522be54b6a204b5b1dea5f92690b1cf646b",
+        "FJELL_AGENT.json": "b9a8bf0fe18f01e6b3473122e04dd0780932b7f158ec43a90986fe6b513782f9",
+        "agent/SKILL.md": "776ab3ced814716c7973b7f1a7a6001514968154fa401c3825e63e442b2d087b",
+        "agent/api.md": "0b26a5c252dd4f36012186e3727ebd32473341f4ab077b07040e1e6c25a3ec95",
+        "agent/use.md": "efa30ce697e949453529d5c5e3a6d7652e1ce3e6d738e2d679cf81cb433beb90",
+        "agent/verify.md": "96db2543f04fb9050216423fab281f5badb7127c6304bde0e84ec4b49eb10154"
       }
     },
     "http-api": {
@@ -302,18 +392,27 @@
       "expected": "Player 0 loaded. The second request returned a missing-player error.",
       "usage": "runtime",
       "package": "@fjell/http-api",
-      "version": "5.0.1",
-      "tagSource": "https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/http-api/tree/b8eb2ab943972833725a559d4d11585877a9ab1a",
       "guide": "https://getfjell.com/http-api.html",
       "card": "https://getfjell.com/agents/http-api.json",
       "why": "Map a typed Item path to a public route while keeping the client and server in agreement.",
       "limit": "Native routes are root first. Item locations are nearest parent first. A wire contract does not authenticate a request.",
       "dependencies": {
-        "@fjell/http-api": "5.0.1"
+        "@fjell/http-api": "5.0.2"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-O/0+8vuQZoteUqcfq/8WHopOn7QSAQLWveQ/XMnvW6IKlursUwaubl11P8FmPGUNRxTtmOHRCEPXqYt1G6iX0A==",
+      "agentFiles": {
+        "AGENTS.md": "4f1bb4dfb6b37603cda6f1a9aa37e55504faef5f6357146d4080d58bce1df22f",
+        "FJELL_AGENT.json": "c6283113d309c023f6ba24812eaad402961cf2b60ea5bf7b3501e387480df864",
+        "agent/SKILL.md": "0e9719b0698afacecc3e40b236f721e1884195414096478090627b87436a2286",
+        "agent/api.md": "920fda00f5940c00686fb755194b0f2ba21981c9a36758a6b84cc23248583529",
+        "agent/use.md": "67a5f859348d2f0ebb91ee2b733b15a89a6dfc70f5147f1982e294665f1e9fb3",
+        "agent/verify.md": "ce6faf8599d7551aeab090e641bc2e70880d503568cfa6ecb20c0a4605dae9fe"
       }
     },
     "client-api": {
@@ -327,20 +426,29 @@
       "expected": "One request preserved the slash and zero. Reversed parents never reached HTTP.",
       "usage": "runtime",
       "package": "@fjell/client-api",
-      "version": "5.1.0",
-      "tagSource": "https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881",
+      "version": "5.1.1",
+      "tagSource": "https://github.com/fjellgrunn/client-api/tree/e6d7a58e6adcdfca798a89830a6cc470ed3be672",
       "guide": "https://getfjell.com/client-api.html",
       "card": "https://getfjell.com/agents/client-api.json",
       "why": "Let application code request a complete key through an HTTP client instead of rebuilding routes in each view.",
       "limit": "The host chooses the authenticated transport, allowed origin, deadlines and error policy. Check the actual response contract.",
       "dependencies": {
-        "@fjell/client-api": "5.1.0",
-        "@fjell/types": "5.0.0",
-        "@fjell/http-api": "5.0.1"
+        "@fjell/client-api": "5.1.1",
+        "@fjell/types": "5.0.1",
+        "@fjell/http-api": "5.0.2"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-jZLk/Az0UPcB3vpaka/wwnzQo5b18KUGMQPP8pK5Z5oJ6bO/+NAQxxld7Hcmdp00tr8OMnFkm8RaMPUd/a4zLg==",
+      "agentFiles": {
+        "AGENTS.md": "6c29741c7cfaf5a7781f13d6b25dedb76c53797d2b17f32947cdd8c463311696",
+        "FJELL_AGENT.json": "35a6960fe709f2278132eefd35c977dc388322ca8202fb1edf7cc1009417b632",
+        "agent/SKILL.md": "a212df1645a414256ccdcf41cdef3e0cc516e6fb185b03d7c6aafda51805af29",
+        "agent/api.md": "1cdb819126ebedcbe706e989cf9273611521b0f57cc1516ec9b62f2853e5166f",
+        "agent/use.md": "48363d8f59297ed6110148013920fd8a4b2cc2841ceb4bbf2741caec892da5be",
+        "agent/verify.md": "20ef8676080d3667fac01f10c18db3425b3ace74a4baeba638ab8b2a192acf76"
       }
     },
     "express-router": {
@@ -354,20 +462,29 @@
       "expected": "The app parsed JSON and set a request ID. Our route rejected conflicting IDs.",
       "usage": "runtime",
       "package": "@fjell/express-router",
-      "version": "5.0.1",
-      "tagSource": "https://github.com/fjellgrunn/express-router/tree/caba3c3fc2914266295ca199439c6c131a16ccda",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/express-router/tree/e693be0ea2e463d984edb14b282f9ff63a6a84b5",
       "guide": "https://getfjell.com/express-router.html",
       "card": "https://getfjell.com/agents/express-router.json",
       "why": "Expose scoped Item reads behind an application-controlled request handler and choose what can leave the server.",
       "limit": "TypeScript uses Express. Python and Rust provide a read endpoint. The host authenticates each request and checks independent references.",
       "dependencies": {
-        "@fjell/express-router": "5.0.1",
+        "@fjell/express-router": "5.0.2",
         "express": "5.3.0"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8",
         "@types/express": "5.0.6"
+      },
+      "integrity": "sha512-Bgjse02QviacHo7H3dKSZjedD3Ie9FlTc3fk5hTrtpUhs7DzOnJndnByvcVeYvTaSqJ40wqS3xexTCTvTwJmRQ==",
+      "agentFiles": {
+        "AGENTS.md": "d2445159c069f7112139e7552b0e7d37ad1a7f584bb15db6425107ef4aabc9d4",
+        "FJELL_AGENT.json": "6c1ab455bc9b02e795aa45a1617f449c898bd56aa09f15c43325e6b8f7e7050e",
+        "agent/SKILL.md": "bbf77ee2407638a5971e2870643d48db6c3aac0845acbb645acca6ff622fd585",
+        "agent/api.md": "da9b3cac809359d246f2fd36d43dfbbbc71f3b514251120e1a3f3b034dfff350",
+        "agent/use.md": "558806813f2bb27f831273fb202974d4a669acbd6ff5c0cee5691887d02fb96e",
+        "agent/verify.md": "c45c8858a5985115d867b424fe8341b8c9e07adbe1ca8210e47f1d0f059f44a6"
       }
     },
     "providers": {
@@ -381,15 +498,15 @@
       "expected": "The React view escaped the name and cleared it for the next request.",
       "usage": "runtime",
       "package": "@fjell/providers",
-      "version": "5.1.0",
-      "tagSource": "https://github.com/fjellgrunn/providers/tree/4364524e49dcb3ac184cce6eec482bdc995c62c1",
+      "version": "5.1.1",
+      "tagSource": "https://github.com/fjellgrunn/providers/tree/c4fe868860fc35a5ddfde55f903cc395c791250a",
       "guide": "https://getfjell.com/providers.html",
       "card": "https://getfjell.com/agents/providers.json",
       "why": "Bind Fjell client and cache operations to a React subtree so components can share scoped state.",
       "limit": "Use this only in a React client. Tear down the old context on sign-out and recheck authorization on the server.",
       "dependencies": {
-        "@fjell/providers": "5.1.0",
-        "@fjell/types": "5.0.0",
+        "@fjell/providers": "5.1.1",
+        "@fjell/types": "5.0.1",
         "react": "19.3.1",
         "react-dom": "19.3.1"
       },
@@ -398,6 +515,15 @@
         "@types/node": "22.20.8",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0"
+      },
+      "integrity": "sha512-ZW5KV8N1YETj0pbyYsu699dBSmNNbnGtzAqZ/GaWF2M8qkHpXVuHC7goqkewaxyrf7LWOnWzo7ijkHOC6Ax/fw==",
+      "agentFiles": {
+        "AGENTS.md": "f1a33d9ed6d0e6beeb5b3479742d2295ba3896515e4d0c7f371d50c36b086cdc",
+        "FJELL_AGENT.json": "185f6ad20b737f2742f6b4f5583b7c7e193015c0f5e17ba1965405077a354ab8",
+        "agent/SKILL.md": "30039ad13d54c7767958f1c352934adea4d8c1550fa3e17462a91c4032fb5f56",
+        "agent/api.md": "b5cb75fb3c6ec057b2cc2c9d1631342c3ab4b3ded30b820c6b09b5bbbf7bc672",
+        "agent/use.md": "4b3795008db5d8ac5b8b289a0bb7acdb7d7071c061d98a5001de0409781eb61e",
+        "agent/verify.md": "993927be527a58e7b45c44678187f8a2edfa8250a3e6e8378e3b1697b173c15b"
       }
     },
     "logging": {
@@ -411,18 +537,27 @@
       "expected": "Only the operation and result remain in the structured data.",
       "usage": "runtime",
       "package": "@fjell/logging",
-      "version": "5.0.1",
-      "tagSource": "https://github.com/fjellgrunn/logging/tree/97110ba327ed47ae19e32289ef3b6859bc80b359",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/logging/tree/cd16a3a715e77ad4a09362e5986ad17904e88079",
       "guide": "https://getfjell.com/logging.html",
       "card": "https://getfjell.com/agents/logging.json",
       "why": "Record the operation and outcome at a shared boundary without spreading backend-specific logging code.",
       "limit": "Control redaction and retention at the sink. Do not log an Item body, physical address or error payload.",
       "dependencies": {
-        "@fjell/logging": "5.0.1"
+        "@fjell/logging": "5.0.2"
       },
       "devDependencies": {
         "typescript": "5.9.3",
         "@types/node": "22.20.8"
+      },
+      "integrity": "sha512-DoKH8oYYuuOF0nwdypntOBgGinuKLctAoiOmCyaPgTDdc1IX65UXr6W+q3m+M2jm8WEXwH2DerUibn6RcqmmBw==",
+      "agentFiles": {
+        "AGENTS.md": "c556cdc51f48269b18b4a7055eeb4febe303703001e935c6d1d1984b97ee5872",
+        "FJELL_AGENT.json": "d8fc65024d7d194f137e038b0e861cceddda1bdfb05bc3745059952a15882f3d",
+        "agent/SKILL.md": "48e9722ac4c20c4b4d9e60aec6292e54f22a3221657a12d3cde47e83f5596b9f",
+        "agent/api.md": "9680ed5d2a6005e268cbc15bf83af3e8e992ea222dd0abc3f9c59dea9e56c732",
+        "agent/use.md": "5b35d2746123d5635cd14edb7dd45e488102b13d84be05c2804b520ad44ab758",
+        "agent/verify.md": "80a5109b896d740a7b4506ba6cd0b022edea87f6ffd49d666850b8a9159badad"
       }
     },
     "common-config": {
@@ -436,18 +571,27 @@
       "expected": "One executable JavaScript file was built in memory.",
       "usage": "build",
       "package": "@fjell/common-config",
-      "version": "1.1.44",
-      "tagSource": "https://github.com/fjellgrunn/common-config/tree/d8e34f8afc0e9742d25d619980f5ed47a62af6f0",
+      "version": "1.1.45",
+      "tagSource": "https://github.com/fjellgrunn/common-config/tree/e33cfbb2732fa25759c925ca03358e54e9108bfd",
       "guide": "https://getfjell.com/common-config.html",
       "card": "https://getfjell.com/agents/common-config.json",
       "why": "Align build, lint and test settings across Fjell TypeScript repositories.",
       "limit": "Use only for development. It adds nothing to the runtime representation of an Item.",
       "dependencies": {},
       "devDependencies": {
-        "@fjell/common-config": "1.1.44",
+        "@fjell/common-config": "1.1.45",
         "eslint": "9.39.5",
         "typescript": "5.9.3",
         "esbuild": "0.28.1"
+      },
+      "integrity": "sha512-6HugZSKho2sDdp0IX7diNfO1wEHsvL2t7NKG0PcxOQpsKwW0NXq8WzdThZcAWp339PyxwNgGtNNXQTd53Y+l9A==",
+      "agentFiles": {
+        "AGENTS.md": "e3d02c8a3a51e3631c3699b6ca1eff6b7da7355a6351fe34c487763177d8abc4",
+        "FJELL_AGENT.json": "b9df4cc1b15d55926d45045fe1868a102dc0952f5c783e89668e4e9dbe36fef7",
+        "agent/SKILL.md": "7372775e308928fe1c324e9058155da80a6f36f59a43de31e8f062f73bbd1053",
+        "agent/api.md": "dcd28cbb630c1f0d6e5ab2143ad589b60cf219269107d257b4c9121ac02048b7",
+        "agent/use.md": "6dcbe587073a0ace7d0f25b98f182f5a4f3deb54e57a7a4f650621c82fd19ece",
+        "agent/verify.md": "f3b71849c2397c040e15b0e84e86864fa6104854b62f90ff90d1830ea20c357a"
       }
     }
   }
