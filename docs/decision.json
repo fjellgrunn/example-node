@@ -3,7 +3,7 @@
   "component": "example-node",
   "repository": "fjellgrunn/example-node",
   "language": "typescript",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "distribution": "source",
   "question": "Which published Fjell package can demonstrate the operation I need?",
   "why": "Reproduce one concrete behavior from a complete example with the exact public npm versions, before changing a consumer.",

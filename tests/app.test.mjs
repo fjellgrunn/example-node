@@ -47,6 +47,8 @@ test("A missing compiled program and a stale success message both fail", (t) => 
     ...record.devDependencies,
   }))
     files.push("node_modules/" + name + "/package.json");
+  for (const path of Object.keys(record.agentFiles))
+    files.push("node_modules/" + record.package + "/" + path);
   for (const f of files) {
     mkdirSync(join(folder, dirname(f)), { recursive: true });
     copyFileSync(join(root, f), join(folder, f));
@@ -61,6 +63,21 @@ test("A missing compiled program and a stale success message both fail", (t) => 
   assert.equal(stale.status, 1);
   assert.match(stale.stderr, /stale result/);
   assert.equal(stale.stdout, "");
+
+  const good = run(folder, "run", "--guide", "types");
+  assert.equal(good.status, 0, good.stderr);
+  assert.equal(JSON.parse(good.stdout).id, "types");
+  const playbook = join(folder, "node_modules/@fjell/types/agent/use.md");
+  writeFileSync(playbook, "unreviewed instructions");
+  for (const args of [["--guide", "types"], ["--json", "types"]]) {
+    const result = run(folder, "run", ...args);
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, "");
+    assert.match(result.stderr, /Agent file mismatch in agent\/use.md/);
+    assert.doesNotMatch(result.stderr, /unreviewed instructions|stale result/);
+  }
+  rmSync(playbook);
+  assert.equal(run(folder, "run", "--guide", "types").status, 1);
 });
 
 test("Compare adjacent guides as text, stop on a changed listing", (t) => {

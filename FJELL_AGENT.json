@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "example-node",
+  "title": "Node.js lab",
+  "role": "example-node",
+  "language": "typescript",
+  "distribution": {
+    "name": "fjell-node-examples",
+    "channel": "example",
+    "version": "0.2.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.",
+    "skip": "Skip this lab when the application already has an equivalent reproducer on the same package and runtime.",
+    "boundary": "The lab covers its pins. A newer dependency or different transitive graph requires a fresh application test."
+  },
+  "integration": {
+    "surface": [
+      "scripts/run.mjs",
+      "recipes.json"
+    ],
+    "approach": "Read a case with --describe before running it. Use --json for its structured observation. Keep the package version, program digest and lock digest together when comparing reports.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Select one case, read its question, run its local command and compare the reported version and digest to the checked recipe.",
+    "accept": "The program exits successfully, names the intended package and observes the documented result.",
+    "reject": "Use the report verifier on an altered copy of the digest. Require a mismatch. Never revise the stored observation to hide an unexpected output.",
+    "report": "Give the command, package and runtime, check result and the one behavior the lab does not establish."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/example-node",
+    "revision": "d71c1bad37d379ef32249147e934a664a9f5f891",
+    "referenceVersion": "0.1.0",
+    "path": "tests/recipes.test.mjs",
+    "sha256": "dc585606b1bc1a6611cfc242f8b6c9516d42ae8068bd483dc11dd7d664f6639e",
+    "url": "https://github.com/fjellgrunn/example-node/blob/d71c1bad37d379ef32249147e934a664a9f5f891/tests/recipes.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "books",
+    "navigator",
+    "doctor"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
