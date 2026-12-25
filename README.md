@@ -86,4 +86,4 @@ The JSON contains the observed output, runtime, package version, npm lockfile in
 - **Dependencies.** This private project is a source release. Copy only what you need into an application. The selected Sequelize dependency brings in an older UUID version covered by [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq). The lab does not call UUID v3, v5 or v6 with output buffers. Review your own lockfile and run `npm audit`. SQLite is optional upstream and is absent here.
 - **Reproducibility.** See [the playbooks](docs/playbooks.md) to run a case in a fresh consumer, verify the matching library listing or plan a negative test. Use [the source index](https://getfjell.com/npm-sources.json) to distinguish tagged releases from repository branches.
 
-For the story behind the examples, read [Following a Request](https://getfjell.com/library/html/node.html) by Timothy O'Brien, published by Discursive.
+For a first lookup, run the commands in [Fjell for Node.js](https://getfjell.com/library/html/node.html#task-1) by Timothy O'Brien, published by Discursive.
