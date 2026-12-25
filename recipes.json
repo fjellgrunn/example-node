@@ -1,0 +1,454 @@
+{
+  "format": "fjell.node-lab/1",
+  "version": "0.1.0",
+  "groups": {
+    "Identity": [
+      "types",
+      "core",
+      "validation",
+      "registry"
+    ],
+    "State": [
+      "lib",
+      "cache",
+      "lib-fs",
+      "lib-firestore",
+      "lib-gcs",
+      "lib-sequelize"
+    ],
+    "Interfaces": [
+      "http-api",
+      "client-api",
+      "express-router",
+      "providers"
+    ],
+    "Operations": [
+      "logging",
+      "common-config"
+    ]
+  },
+  "cases": {
+    "types": {
+      "question": "Which record owns number zero?",
+      "exercise": "A player keeps a primary key across clubs. A registration has a composite key with the season first and the club second. Another team can reuse the same local number.",
+      "skip": "Keep a plain ID when there is one collection and no distinction between an owner and a reference.",
+      "followUp": "Model a player who changes clubs. Reconstruct the old registration from its saved key and change only the current club on the player. The historical roster must stay put.",
+      "boundary": "The type guards distinguish shapes. Validation of incoming data and authority over the team belong to the application.",
+      "example": "examples/types.mts",
+      "sha256": "82e1ec8b90d9aec24306559bf909dc5ddca4f21df66b70a151f639395a3e82f5",
+      "expected": "Player mira has registration 0 in Harbor’s 2026 season.",
+      "usage": "runtime",
+      "package": "@fjell/types",
+      "version": "5.0.0",
+      "tagSource": "https://github.com/fjellgrunn/types/tree/33d0bcf046746e91f8fee864c3bb07fd0815b86b",
+      "guide": "https://getfjell.com/types.html",
+      "card": "https://getfjell.com/agents/types.json",
+      "why": "Two registrations can share local ID 0 yet name different players. Key types preserve the kind and the nearest parent first.",
+      "limit": "A type alone cannot check untrusted JSON or grant access.",
+      "dependencies": {
+        "@fjell/types": "5.0.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "core": {
+      "question": "Does the number 0 mean the same thing as the text 0?",
+      "exercise": "The same public API offers exact and normalized key comparisons. Choose deliberately at a wire boundary. The two clubs in this exercise have different registration keys.",
+      "skip": "Use ordinary equality for a single scalar in a program that has no conversion boundary.",
+      "followUp": "Test 0, the string 0 and a padded string such as 00 against the actual transport and store. If distinct values map to one address, reject one spelling before writing.",
+      "boundary": "A normalized match can combine identifiers. The comparison does not change the types in storage.",
+      "example": "examples/core.mts",
+      "sha256": "6ec4aa1870a465bd32944910f3f12af3a15d3e8e4e5dc41192ba78bc59508b81",
+      "expected": "Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.",
+      "usage": "runtime",
+      "package": "@fjell/core",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d",
+      "guide": "https://getfjell.com/core.html",
+      "card": "https://getfjell.com/agents/core.json",
+      "why": "Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service.",
+      "limit": "A common operation name cannot make two stores share a transaction or return an equally fresh result.",
+      "dependencies": {
+        "@fjell/core": "5.0.2",
+        "@fjell/types": "5.0.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "validation": {
+      "question": "What if the parents arrive in URL order?",
+      "exercise": "A key carries the nearest parent first. The validator accepts a zero identifier and throws when the season and team trade places.",
+      "skip": "An existing boundary validator may already enforce the full key and its parent sequence. Add a second pass only for a demonstrated gap.",
+      "followUp": "Run the check on both create and update. Count adapter calls. Mismatched parents should trigger zero writes. Then swap only the team ID and check the caller’s permissions.",
+      "boundary": "The negative case produces an expected order diagnostic. Correct structure alone cannot establish ownership.",
+      "example": "examples/validation.mts",
+      "sha256": "ba39b44127868645b25ed122d09ff2f086d54cf2af8e230491c6019da536b7bf",
+      "expected": "Zero passed. A reversed parent chain failed before storage.",
+      "usage": "runtime",
+      "package": "@fjell/validation",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/validation/tree/a6d3e15d36719fb4db6f99672be3842fd85e641e",
+      "guide": "https://getfjell.com/validation.html",
+      "card": "https://getfjell.com/agents/validation.json",
+      "why": "Catch incomplete keys and malformed input at the point where it first enters the application.",
+      "limit": "The package vocabulary varies by language. Apply the domain rules for the particular fields and references as well.",
+      "dependencies": {
+        "@fjell/validation": "5.0.2",
+        "@fjell/types": "5.0.0",
+        "@fjell/core": "5.0.2"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "registry": {
+      "question": "Can a second reader silently take over?",
+      "exercise": "Two registries try to claim the same name. The hub rejects the duplicate and keeps the first object. A fresh hub starts empty.",
+      "skip": "Pass one fixed reader directly if callers never resolve a different implementation.",
+      "followUp": "Give two teams different authorized readers. Register the same kind inside each separate hub and prove that a lookup after sign-out never consults the first hub.",
+      "boundary": "This covers registry names. Test coordinate lookup and authorization separately when composing a service.",
+      "example": "examples/registry.mts",
+      "sha256": "3d75b0c0da789447b5ed5dd200b269968d3973450a53568888afeff899ad1fa9",
+      "expected": "A second registration failed. The original registry still serves this hub.",
+      "usage": "runtime",
+      "package": "@fjell/registry",
+      "version": "5.0.2",
+      "tagSource": "https://github.com/fjellgrunn/registry/tree/fac09df7c3d6397c2e3c8b497de1e243bb613523",
+      "guide": "https://getfjell.com/registry.html",
+      "card": "https://getfjell.com/agents/registry.json",
+      "why": "Resolve the right reader for a kind and parent path while traversing separately stored data.",
+      "limit": "Register readers within one trusted scope. A matching kind cannot grant access to a different club.",
+      "dependencies": {
+        "@fjell/registry": "5.0.2"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "lib": {
+      "question": "What if two requests expand player zero together?",
+      "exercise": "The same key is in progress in one operation context and absent in the other. Each request owns its traversal markers. The first clears its marker on exit.",
+      "skip": "Use a direct repository call if it has one reader, no shared hooks and no nested traversal.",
+      "followUp": "Introduce a cycle from player to appearance and back. Interrupt the inner lookup. Verify the outer request unwinds and a retry in a fresh context can read the player.",
+      "boundary": "An operation context tracks work inside one request. It provides neither cross-process coordination nor a transaction.",
+      "example": "examples/lib.mts",
+      "sha256": "ca2a056b825af68cb437b0a233128b4f3cfcbd77a56fb2d145b8f30eea9423bb",
+      "expected": "Two overlapping requests tracked player 0 independently.",
+      "usage": "runtime",
+      "package": "@fjell/lib",
+      "version": "5.0.3",
+      "tagSource": "https://github.com/fjellgrunn/lib/tree/cb6a7859b0146862c32c0b1639798c24035e8fd5",
+      "guide": "https://getfjell.com/lib.html",
+      "card": "https://getfjell.com/agents/lib.json",
+      "why": "Put application rules at the operation boundary so the same record has consistent behavior in two callers.",
+      "limit": "Keep business invariants in the application. A side effect needs an explicit retry policy and its own durability.",
+      "dependencies": {
+        "@fjell/lib": "5.0.3"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "cache": {
+      "question": "Can an invalidated roster still return a hit?",
+      "exercise": "The memory map starts empty, retains an Item including its managed events, and misses again after explicit deletion.",
+      "skip": "Keep the authoritative read if freshness cannot lag or a repeated call is already inexpensive.",
+      "followUp": "Run two simultaneous reads through the real cache operations. Interrupt the first backing GET. Both callers should observe the error, only one GET should have run, and the next deliberate read should start a fresh request.",
+      "boundary": "This checks the map. The full cache adds API calls, in-flight request handling, expiration and events. Test those independently, including numeric and string spellings.",
+      "example": "examples/cache.mts",
+      "sha256": "8a5d4113de49776fcf374b7267de736e5e6026396fa7108005972f036c0ab04e",
+      "expected": "The roster cache missed, hit and missed again after invalidation.",
+      "usage": "runtime",
+      "package": "@fjell/cache",
+      "version": "5.1.0",
+      "tagSource": "https://github.com/fjellgrunn/cache/tree/1e9b2652290a25e017183e8edb5958e5bdf6c78b",
+      "guide": "https://getfjell.com/cache.html",
+      "card": "https://getfjell.com/agents/cache.json",
+      "why": "Avoid repeating an authorized read while its scope, projection and freshness window remain valid.",
+      "limit": "Separate principals, invalidate on writes and rotate instances when permissions change. Retain an authoritative store.",
+      "dependencies": {
+        "@fjell/cache": "5.1.0",
+        "@fjell/types": "5.0.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "lib-fs": {
+      "question": "Will a repeated create overwrite shirt 7?",
+      "exercise": "A temporary directory holds registration zero under Harbor’s 2026 season. The second create has a different shirt. The native EEXIST cause is checked and the original key and shirt are read back.",
+      "skip": "Use your database for multiple cooperating writers when local filesystem semantics cannot guarantee what the application needs.",
+      "followUp": "Race two writers in separate processes on a disposable directory on the target filesystem. Read both the winner and the corresponding key under a sibling team. Simulate interruption before retrying.",
+      "boundary": "The duplicate emits expected error diagnostics. One local filesystem does not establish behavior on a network mount.",
+      "example": "examples/lib-fs.mts",
+      "sha256": "d98849ed8b84115dbdf40a42e18360281ed0a1a499839def7eb20d1941de23ac",
+      "expected": "The second create failed. Registration 0 still wears shirt 7.",
+      "usage": "runtime",
+      "package": "@fjell/lib-fs",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/lib-fs/tree/0a0c2c0aad95726b12854fa537a1c7c0599caab7",
+      "guide": "https://getfjell.com/lib-fs.html",
+      "card": "https://getfjell.com/agents/lib-fs.json",
+      "why": "Store small, inspectable Item files in an application-owned directory with create-only handling.",
+      "limit": "Test locking and rename semantics on the target filesystem. TypeScript and native layouts differ. Import old trees explicitly.",
+      "dependencies": {
+        "@fjell/lib-fs": "5.0.1",
+        "@fjell/types": "5.0.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "lib-firestore": {
+      "question": "Which part of a populated reference belongs in a document?",
+      "exercise": "The roster view has Mira’s name and player key. The Firestore adapter prepares a reference containing only the key. The original view still has the name.",
+      "skip": "Use a plain Firestore document when the native model already fits, no cross-store representation is needed and no reference expansion is shared.",
+      "followUp": "In a local emulator, create the registration under two teams. Race creates under one team, read both documents and confirm only the intended player key was stored. Test deployed indexes and rules separately.",
+      "boundary": "The program runs the projection locally. It never opens a Firestore connection and cannot show transaction, permission or index behavior.",
+      "example": "examples/lib-firestore.mts",
+      "sha256": "6a233825cbf401994833f4261c533646639e4e62c3fce25d3ec64c8af65067ab",
+      "expected": "The stored reference keeps player 0. The view keeps Mira’s name.",
+      "usage": "runtime",
+      "package": "@fjell/lib-firestore",
+      "version": "5.0.0",
+      "tagSource": "https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905",
+      "guide": "https://getfjell.com/lib-firestore.html",
+      "card": "https://getfjell.com/agents/lib-firestore.json",
+      "why": "Address a nested document by its full route and create a record without silently replacing the old one.",
+      "limit": "Choose one identifier type per path segment. Validate indexes and permissions in your application. Deleting a parent can leave subcollections.",
+      "dependencies": {
+        "@fjell/lib-firestore": "5.0.0",
+        "@google-cloud/firestore": "9.4.1"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "lib-gcs": {
+      "question": "Where does a contained key land in object storage?",
+      "exercise": "The adapter computes the actual unsharded object name for a contained registration. Changing only the owning team produces a different object name.",
+      "skip": "Store an opaque asset directly with the native SDK if it has no Item identity or shared operation contract.",
+      "followUp": "Use an isolated bucket to verify existing names. Include numeric and string identifiers, sharding and a second team. Race two creates with different values and check that a denied write never changes the object.",
+      "boundary": "This example checks path construction only. Its generated prefix cannot enforce bucket permissions or prove generation preconditions.",
+      "example": "examples/lib-gcs.mts",
+      "sha256": "a12cc68f7d43ea060080cf38acbf38106f1e12237d82a1e70dfc9192ccd44be7",
+      "expected": "cup/season/2026/team/harbor/registration/0.json",
+      "usage": "runtime",
+      "package": "@fjell/lib-gcs",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/lib-gcs/tree/944dec82cc850611e876c815b45b6436fc70b356",
+      "guide": "https://getfjell.com/lib-gcs.html",
+      "card": "https://getfjell.com/agents/lib-gcs.json",
+      "why": "Keep one object per full route and protect an existing object against a duplicate create.",
+      "limit": "A bucket policy owns access. Older naming layouts may require a deliberate import. A hierarchy in a name does not create relational constraints.",
+      "dependencies": {
+        "@fjell/lib-gcs": "5.0.1",
+        "@fjell/types": "5.0.0",
+        "@google-cloud/storage": "9.1.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "lib-sequelize": {
+      "question": "Can a direct save slip past a hook boundary?",
+      "exercise": "A real Sequelize model runs on a temporary PGlite database. Fjell rejects a direct save on a wrapped row. A separate Sequelize transaction sees its own change, then rolls back to shirt 7.",
+      "skip": "Keep direct Sequelize models for operations that need no shared Item behavior, hook boundary or portable identity.",
+      "followUp": "Use an isolated copy of the target dialect. Change the owner column while keeping the old parent key. Count writes and hooks. Force a rollback, then reload the row through a fresh connection and confirm the original parent and shirt.",
+      "boundary": "PGlite provides a single local PostgreSQL session. The wrapper emits an expected diagnostic. Test multi-session locking, deployed dialects and actual application hooks separately.",
+      "example": "examples/lib-sequelize.mts",
+      "sha256": "a1e2e7c52bd8c8fc89b5aa89d1d1a2181690fce5436c71d7cf7c895e9fd8345b",
+      "expected": "The direct save was blocked. PGlite restored shirt 7 on rollback.",
+      "usage": "runtime",
+      "package": "@fjell/lib-sequelize",
+      "version": "5.2.0",
+      "tagSource": "https://github.com/fjellgrunn/lib-sequelize/tree/9bde258dbc81aaef18c6a15874601fbca62bc97c",
+      "guide": "https://getfjell.com/lib-sequelize.html",
+      "card": "https://getfjell.com/agents/lib-sequelize.json",
+      "why": "Use PostgreSQL or SQLite when relationships, indexes and an explicit transaction boundary drive the design.",
+      "limit": "TypeScript maps Sequelize models. Native previews store JSON Items in a dedicated SQL schema. Existing normalized tables require an explicit mapping. Supply your dialect driver.",
+      "dependencies": {
+        "@fjell/lib-sequelize": "5.2.0",
+        "sequelize": "6.37.8",
+        "pg": "8.23.1",
+        "@electric-sql/pglite": "0.6.4",
+        "@electric-sql/pglite-socket": "0.3.5"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8",
+        "@types/emscripten": "1.41.6"
+      }
+    },
+    "http-api": {
+      "question": "Can the caller tell a missing player from a successful response?",
+      "exercise": "A local service returns JSON for player zero and a plain 404 for another player. The client checks the first payload and classifies the second result as NotFoundError.",
+      "skip": "A single fetch call may be enough when the project already has a transport and consistent failure mapping.",
+      "followUp": "Interrupt the connection after the valid response. Preserve the distinction between missing data, denied access and an unavailable service. Retry only under the operation’s documented policy.",
+      "boundary": "A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.",
+      "example": "examples/http-api.mts",
+      "sha256": "255944f69bd971f10c2290588216ba6106187ceff165273fb11bb889a45774bf",
+      "expected": "Player 0 loaded. The second request returned a missing-player error.",
+      "usage": "runtime",
+      "package": "@fjell/http-api",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8",
+      "guide": "https://getfjell.com/http-api.html",
+      "card": "https://getfjell.com/agents/http-api.json",
+      "why": "Map a typed Item path to a public route while keeping the client and server in agreement.",
+      "limit": "Native routes are root first. Item locations are nearest parent first. A wire contract does not authenticate a request.",
+      "dependencies": {
+        "@fjell/http-api": "5.0.1"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "client-api": {
+      "question": "Can an alias or slash change the owner in a URL?",
+      "exercise": "A contained client turns the nearest-parent-first key into a root-first route. The slash in a club name stays inside a single segment and zero remains visible. The client rejects reversed parents. The fixture refuses file uploads. Only one HTTP request reaches the server.",
+      "skip": "Use a direct typed route for a single fixed endpoint if there are no shared Item operations or aliases.",
+      "followUp": "Test the URL through the actual reverse proxy. Return a create response with the wrong parent. Treat the outcome as unknown and reconcile with the authorized owner before retrying.",
+      "boundary": "The HTTP endpoint binds only to loopback. Its no-op authorization callback is specific to this synthetic fixture.",
+      "example": "examples/client-api.mts",
+      "sha256": "44dfcd8910c6c69b0bdd0a3b65e37aeed316f007e6ad3128a84da2d59fd56a63",
+      "expected": "One request preserved the slash and zero. Reversed parents never reached HTTP.",
+      "usage": "runtime",
+      "package": "@fjell/client-api",
+      "version": "5.1.0",
+      "tagSource": "https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881",
+      "guide": "https://getfjell.com/client-api.html",
+      "card": "https://getfjell.com/agents/client-api.json",
+      "why": "Let application code request a complete key through an HTTP client instead of rebuilding routes in each view.",
+      "limit": "The host chooses the authenticated transport, allowed origin, deadlines and error policy. Check the actual response contract.",
+      "dependencies": {
+        "@fjell/client-api": "5.1.0",
+        "@fjell/types": "5.0.0",
+        "@fjell/http-api": "5.0.1"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "express-router": {
+      "question": "Who checks that the route and body agree?",
+      "exercise": "Fjell’s Express factory adds JSON parsing and a request ID. The application route compares the two identities and rejects a conflict before any storage call.",
+      "skip": "Keep the existing Express middleware if it already owns the wire contract and the service exposes no reusable Item operations.",
+      "followUp": "Test a valid request, a conflicting body and an unauthorized owner through the real router. Distinguish parse errors from missing records. Count writes, check the response allowlist and keep private context out of logs.",
+      "boundary": "The identity policy is implemented by the example route. A request ID supports tracing and cannot authenticate a caller.",
+      "example": "examples/express-router.mts",
+      "sha256": "c55ff7526ecdeb33bab773cc73dc425c55d4afc21b2618256d83e824cc175960",
+      "expected": "The app parsed JSON and set a request ID. Our route rejected conflicting IDs.",
+      "usage": "runtime",
+      "package": "@fjell/express-router",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/express-router/tree/caba3c3fc2914266295ca199439c6c131a16ccda",
+      "guide": "https://getfjell.com/express-router.html",
+      "card": "https://getfjell.com/agents/express-router.json",
+      "why": "Expose scoped Item reads behind an application-controlled request handler and choose what can leave the server.",
+      "limit": "TypeScript uses Express. Python and Rust provide a read endpoint. The host authenticates each request and checks independent references.",
+      "dependencies": {
+        "@fjell/express-router": "5.0.1",
+        "express": "5.3.0"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8",
+        "@types/express": "5.0.6"
+      }
+    },
+    "providers": {
+      "question": "What does a roster card show after the selection clears?",
+      "exercise": "The Fjell Item hook reads a small React context. Server rendering escapes the player name, renders an empty selection and rejects a missing provider.",
+      "skip": "Use ordinary React state if one component owns a local field and there is no shared Item or cache lifecycle.",
+      "followUp": "Render the real provider, start a load and switch teams before it resolves. Deliver the old response last. Verify that it cannot replace the current selection and that unmount removes listeners.",
+      "boundary": "This checks server-rendered output. Browser events, cache subscriptions and permission changes require a mounted test.",
+      "example": "examples/providers.tsx",
+      "sha256": "710681033044efb4fa146291b1b95a1a9630befc8b2dc95453f6fb5ca47baa81",
+      "expected": "The React view escaped the name and cleared it for the next request.",
+      "usage": "runtime",
+      "package": "@fjell/providers",
+      "version": "5.1.0",
+      "tagSource": "https://github.com/fjellgrunn/providers/tree/4364524e49dcb3ac184cce6eec482bdc995c62c1",
+      "guide": "https://getfjell.com/providers.html",
+      "card": "https://getfjell.com/agents/providers.json",
+      "why": "Bind Fjell client and cache operations to a React subtree so components can share scoped state.",
+      "limit": "Use this only in a React client. Tear down the old context on sign-out and recheck authorization on the server.",
+      "dependencies": {
+        "@fjell/providers": "5.1.0",
+        "@fjell/types": "5.0.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0"
+      }
+    },
+    "logging": {
+      "question": "Which fields should reach the log?",
+      "exercise": "The application selects the operation and status. It keeps the body out of the record and explicitly enables masking for an email address in the message.",
+      "skip": "Use an existing structured logger when its output contract already meets the application’s needs.",
+      "followUp": "Capture the real sink using synthetic input at normal and diagnostic levels. Include a missing parent and a failed request. Assert that the event type survives while the submitted payload and private identifiers are absent.",
+      "boundary": "Masking is opt-in. Filter fields before formatting and test each output sink. Pattern matching cannot classify every private value.",
+      "example": "examples/logging.mts",
+      "sha256": "94b0c692e549dd3a0e81c41f212cab5ed9cefa54bee78f55cbe7105e16d50841",
+      "expected": "Only the operation and result remain in the structured data.",
+      "usage": "runtime",
+      "package": "@fjell/logging",
+      "version": "5.0.1",
+      "tagSource": "https://github.com/fjellgrunn/logging/tree/97110ba327ed47ae19e32289ef3b6859bc80b359",
+      "guide": "https://getfjell.com/logging.html",
+      "card": "https://getfjell.com/agents/logging.json",
+      "why": "Record the operation and outcome at a shared boundary without spreading backend-specific logging code.",
+      "limit": "Control redaction and retention at the sink. Do not log an Item body, physical address or error payload.",
+      "dependencies": {
+        "@fjell/logging": "5.0.1"
+      },
+      "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "22.20.8"
+      }
+    },
+    "common-config": {
+      "question": "Will builder options leak into esbuild?",
+      "exercise": "The JavaScript CLI helper discards a builder-only option. esbuild compiles one short TypeScript command in memory and the result starts with the Node.js interpreter line.",
+      "skip": "A single application with its own stable build configuration may gain little from shared presets.",
+      "followUp": "Add two entry points under different source folders with the same file name. Build the package and import both public paths from a clean consumer. Check the declarations as well as the JavaScript.",
+      "boundary": "This is a development helper with a JavaScript export. Applications do not need to load it at runtime.",
+      "example": "examples/common-config.mjs",
+      "sha256": "ee484959edfebc275cb26cdce0d1a3c65cb8281ed1c859a37ac337069e13661b",
+      "expected": "One executable JavaScript file was built in memory.",
+      "usage": "build",
+      "package": "@fjell/common-config",
+      "version": "1.1.44",
+      "tagSource": "https://github.com/fjellgrunn/common-config/tree/d8e34f8afc0e9742d25d619980f5ed47a62af6f0",
+      "guide": "https://getfjell.com/common-config.html",
+      "card": "https://getfjell.com/agents/common-config.json",
+      "why": "Align build, lint and test settings across Fjell TypeScript repositories.",
+      "limit": "Use only for development. It adds nothing to the runtime representation of an Item.",
+      "dependencies": {},
+      "devDependencies": {
+        "@fjell/common-config": "1.1.44",
+        "eslint": "9.39.5",
+        "typescript": "5.9.3",
+        "esbuild": "0.28.1"
+      }
+    }
+  }
+}

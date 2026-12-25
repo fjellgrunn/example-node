@@ -1,0 +1,55 @@
+{
+  "name": "fjell-node-examples",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-socket": "0.3.5",
+    "@fjell/cache": "5.1.0",
+    "@fjell/client-api": "5.1.0",
+    "@fjell/core": "5.0.2",
+    "@fjell/express-router": "5.0.1",
+    "@fjell/http-api": "5.0.1",
+    "@fjell/lib": "5.0.3",
+    "@fjell/lib-firestore": "5.0.0",
+    "@fjell/lib-fs": "5.0.1",
+    "@fjell/lib-gcs": "5.0.1",
+    "@fjell/lib-sequelize": "5.2.0",
+    "@fjell/logging": "5.0.1",
+    "@fjell/providers": "5.1.0",
+    "@fjell/registry": "5.0.2",
+    "@fjell/types": "5.0.0",
+    "@fjell/validation": "5.0.2",
+    "@google-cloud/firestore": "9.4.1",
+    "@google-cloud/storage": "9.1.0",
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sequelize": "6.37.8"
+  },
+  "devDependencies": {
+    "@fjell/common-config": "1.1.44",
+    "@types/emscripten": "1.41.6",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.1",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  },
+  "description": "Run 16 small Fjell programs against the actual npm releases.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": "^22.14.0 || ^24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit --module ESNext --moduleResolution Bundler",
+    "test": "npm run typecheck && npm run build && node --test tests/*.test.mjs",
+    "example": "node scripts/run.mjs",
+    "check:guides": "node scripts/check-guides.mjs"
+  }
+}

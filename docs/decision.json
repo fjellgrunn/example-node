@@ -1,0 +1,18 @@
+{
+  "format": "fjell.selection/1",
+  "component": "example-node",
+  "repository": "fjellgrunn/example-node",
+  "language": "typescript",
+  "version": "0.1.0",
+  "distribution": "source",
+  "question": "Which published Fjell package can demonstrate the operation I need?",
+  "why": "Reproduce one concrete behavior from a complete example with the exact public npm versions, before changing a consumer.",
+  "constraints": "Synthetic fixtures only. Network calls stay on loopback. The Firestore and object storage checks exercise local transformations. Test real permissions and multi-session behavior separately.",
+  "verify": [
+    "npm ci && npm test",
+    "node scripts/run.mjs --json client-api"
+  ],
+  "example": "examples/client-api.mts",
+  "playbook": "docs/playbooks.md",
+  "expected": "One request preserved the slash and zero. Reversed parents never reached HTTP."
+}
